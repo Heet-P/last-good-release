@@ -2,7 +2,6 @@ import {
   AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry,
   agentStep, createOllamaChatProvider, defineWorkflow, outputStep, toolStep
 } from '@future-agi/omega-core';
-import { resolve } from 'node:path';
 import { gitProxyReleases, inspectGitProxyRelease } from './gitproxy-replay.mjs';
 import { inspectOfflineRelease, offlineTestProvider } from './omega-offline.mjs';
 import { openRunFiles } from './omega-run-files.mjs';
@@ -106,10 +105,12 @@ function validateSettings(settings) {
   throw new Error('Expected offline mode without a model, or live mode with a local Ollama model.');
 }
 
-export async function runReleaseWorkflow({ directory, settings, resume = false, inspectFixture = inspectOfflineRelease }) {
+export async function runReleaseWorkflow({
+  runId, settings, resume = false, workspaceRoot, inspectFixture = inspectOfflineRelease
+}) {
   if (!resume) validateSettings(settings);
-  const files = await openRunFiles(resolve(directory), resume);
-  const saved = resume ? await files.read('checkpoint.json') : null;
+  const files = await openRunFiles(runId, resume, workspaceRoot);
+  const saved = resume ? await files.checkpoint.read() : null;
   if (resume) {
     if (saved?.format !== 1 || saved.workflowId !== workflowId || saved.workflowVersion !== workflowVersion) {
       throw new Error('Checkpoint does not belong to this version of Last Good Release.');
@@ -117,19 +118,19 @@ export async function runReleaseWorkflow({ directory, settings, resume = false, 
     settings = saved.settings;
     validateSettings(settings);
   }
-  const audit = resume ? await files.read('audit.json') : [];
+  const audit = resume ? await files.audit.read() : [];
   const { workflow, agents, runtime, providerId } = releaseWorkflow(settings, inspectFixture);
   const runner = new AgentWorkflowRunner({
     runtime, agents, journal: false, durability: 'sync',
     onCheckpoint(checkpoint, context) {
-      return files.write('checkpoint.json', { format: 1, workflowVersion, ...context, settings, checkpoint });
+      return files.checkpoint.write({ format: 1, workflowVersion, ...context, settings, checkpoint });
     },
     async onEvent(event) {
       if (!auditEvents.has(event.kind)) return;
       const { kind, timestamp, workflowRunId, superstep, nodeId, attempt, step, error } = event;
       audit.push({ kind, timestamp, workflowRunId, superstep, nodeId, attempt,
         status: step?.status, errorHandled: step?.errorHandled, error });
-      await files.write('audit.json', audit);
+      await files.audit.write(audit);
     }
   });
   const input = { input: settings };
@@ -137,6 +138,6 @@ export async function runReleaseWorkflow({ directory, settings, resume = false, 
     ? await runner.resume(workflow, input, { checkpoint: saved.checkpoint, runId: saved.workflowRunId })
     : await runner.run(workflow, input);
   const report = buildReport(run, settings, providerId);
-  await files.write('result.json', report);
+  await files.result.write(report);
   return report;
 }

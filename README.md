@@ -36,19 +36,21 @@ The workflow runs the three artifact checks in order: prior release, broken rele
 Run the deterministic offline test provider with synthetic archive listings. This needs neither Ollama nor network access and does not verify published artifacts:
 
 ```sh
-npm run omega -- start --offline --run-dir runs/gitproxy-offline
+npm run omega -- start --offline --run-id gitproxy-offline
 ```
 
 For a live run, have Ollama serving an already-installed model on `127.0.0.1:11434` and pass its name. The advisory calls use the SDK's local Ollama provider; the three evidence checks separately require access to the public npm registry and `tar` on PATH. No credentials are needed.
 
 ```sh
-npm run omega -- start --model qwen2.5-coder:7b --run-dir runs/gitproxy-live
+npm run omega -- start --model qwen2.5-coder:7b --run-id gitproxy-live
 ```
 
-Use a fresh directory for `start`. To continue an interrupted run after it has written a checkpoint, use the same directory; do not run two processes against it at once. Resume uses the saved mode and model, not new CLI settings:
+Runs are stored under `runs/<run-id>` in this repository, regardless of your working directory. A run ID is 1–64 ASCII letters, digits, hyphens or underscores, starts with a letter or digit, and cannot be a reserved device name. Paths are not accepted. The `runs` directory, run directories, and evidence files must not be links. Keep `runs` writable only by trusted users and do not run two processes for the same ID at once.
+
+Use a fresh ID for `start`. To continue an interrupted run after it has written a checkpoint, pass the same ID to `resume`. Resume uses the saved mode and model, not new CLI settings:
 
 ```sh
-npm run omega -- resume --run-dir runs/gitproxy-offline
+npm run omega -- resume --run-id gitproxy-offline
 ```
 
 - `checkpoint.json` holds the latest real Omega snapshot, atomically replaced at each persisted boundary. Resume skips committed stages and may repeat an interrupted read-only check.

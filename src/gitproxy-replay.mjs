@@ -28,43 +28,41 @@ function checkRegistryResponse(response, url) {
   return response;
 }
 
-async function readRegistryDist(response, metadataUrl, tarballUrl) {
-  const { dist } = await checkRegistryResponse(response, metadataUrl).json();
-  if (dist?.tarball !== tarballUrl) {
-    throw new Error(`Registry tarball URL mismatch; expected ${tarballUrl}`);
-  }
-  return dist;
+// The version only selects a case. Neither it nor registry metadata supplies a fetch destination.
+const priorTarball = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-1.19.2.tgz';
+const brokenTarball = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-2.1.0.tgz';
+const controlTarball = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-2.1.1.tgz';
+const registryRequests = new Map([
+  ['1.19.2', {
+    metadata: options => fetch('https://registry.npmjs.org/@finos%2fgit-proxy/1.19.2', options),
+    tarball: options => fetch(priorTarball, options), tarballUrl: priorTarball
+  }],
+  ['2.1.0', {
+    metadata: options => fetch('https://registry.npmjs.org/@finos%2fgit-proxy/2.1.0', options),
+    tarball: options => fetch(brokenTarball, options), tarballUrl: brokenTarball
+  }],
+  ['2.1.1', {
+    metadata: options => fetch('https://registry.npmjs.org/@finos%2fgit-proxy/2.1.1', options),
+    tarball: options => fetch(controlTarball, options), tarballUrl: controlTarball
+  }]
+]);
+
+function registryFetchOptions() {
+  return { redirect: 'error', signal: AbortSignal.timeout(30_000) };
 }
 
 async function downloadPublishedRelease(version) {
-  switch (version) {
-    case '1.19.2': {
-      const metadataUrl = 'https://registry.npmjs.org/@finos%2fgit-proxy/1.19.2';
-      const tarballUrl = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-1.19.2.tgz';
-      const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
-      const dist = await readRegistryDist(metadata, metadataUrl, tarballUrl);
-      const download = await fetch(tarballUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
-      return { dist, download, tarballUrl };
-    }
-    case '2.1.0': {
-      const metadataUrl = 'https://registry.npmjs.org/@finos%2fgit-proxy/2.1.0';
-      const tarballUrl = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-2.1.0.tgz';
-      const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
-      const dist = await readRegistryDist(metadata, metadataUrl, tarballUrl);
-      const download = await fetch(tarballUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
-      return { dist, download, tarballUrl };
-    }
-    case '2.1.1': {
-      const metadataUrl = 'https://registry.npmjs.org/@finos%2fgit-proxy/2.1.1';
-      const tarballUrl = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-2.1.1.tgz';
-      const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
-      const dist = await readRegistryDist(metadata, metadataUrl, tarballUrl);
-      const download = await fetch(tarballUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
-      return { dist, download, tarballUrl };
-    }
-    default:
-      throw new Error('Unsupported GitProxy release version');
+  const requests = registryRequests.get(version);
+  if (!requests) throw new Error('Unsupported GitProxy release version');
+
+  const { tarballUrl } = requests;
+  const metadata = await requests.metadata(registryFetchOptions());
+  const { dist } = await checkRegistryResponse(metadata, metadata.url).json();
+  if (dist?.tarball !== tarballUrl) {
+    throw new Error(`Registry tarball URL mismatch; expected ${tarballUrl}`);
   }
+  const download = await requests.tarball(registryFetchOptions());
+  return { dist, download, tarballUrl };
 }
 
 export async function inspectGitProxyRelease(release) {
