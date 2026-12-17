@@ -16,7 +16,7 @@ These observations come from the published tarballs. The artifact check confirms
 
 ## Development
 
-With Node.js 24 and `tar` on your PATH, run `npm test` for the classifier tests and `npm run replay` for the live registry check. The replay lists archive members without extracting them and prints the evidence as JSON. It exits with a failure if the three artifacts differ from the expected results.
+With Node.js 24 and `tar` on your PATH, run `npm test` for the offline tests and `npm run replay` for the live registry check. The replay lists archive members without extracting them and prints the evidence as JSON. It exits with a failure if the three artifacts differ from the expected results.
 
 Run the installed-package check in Docker. The image build downloads the packages with install scripts disabled. The HTTP check runs with networking disabled and checks the UI over container loopback.
 
@@ -25,4 +25,34 @@ docker build -t last-good-release-rehearsal rehearsal
 docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,noexec,size=64m --cap-drop ALL --security-opt no-new-privileges --pids-limit 100 --memory 512m last-good-release-rehearsal
 ```
 
-Tirion was used to plan the first slice. Codex implemented and verified the baseline artifact check after the first local-model session returned a draft without file edits. The planned overnight workflow will run on Omega and use SonarQube Cloud for code quality results.
+## Tirion repair experiment
+
+Tirion patched the source of GitProxy 2.1.0 in an isolated checkout. We built and packed that checkout, installed the resulting tarball, and ran the same HTTP check with the repaired package in place of the upstream control. The published 2.1.0 returned HTTP 404 and the locally repaired 2.1.0 returned HTTP 200 with the dashboard HTML. The evidence records the upstream commit, Tirion session, package checksum, and observed responses. The patch applies to [GitProxy v2.1.0](https://github.com/finos/git-proxy/tree/v2.1.0) under GitProxy’s Apache-2.0 license. [Patch](rehearsal/gitproxy-2.1.0-tirion.patch) · [Verification evidence](rehearsal/repair-evidence.json)
+
+## Omega workflow
+
+The workflow runs the three artifact checks in order: prior release, broken release, and upstream positive control. **Release Investigator** explains the evidence; **Verification Reviewer** checks that explanation against the same evidence. Neither agent has tools, and their notes cannot change the machine verdict. This workflow checks tarball contents and integrity in live mode, not the installed UI over HTTP. It does not produce a repair; 2.1.1 is always the upstream positive control.
+
+Run the deterministic offline test provider with synthetic archive listings. This needs neither Ollama nor network access and does not verify published artifacts:
+
+```sh
+npm run omega -- start --offline --run-dir runs/gitproxy-offline
+```
+
+For a live run, have Ollama serving an already-installed model on `127.0.0.1:11434` and pass its name. The advisory calls use the SDK's local Ollama provider; the three evidence checks separately require access to the public npm registry and `tar` on PATH. No credentials are needed.
+
+```sh
+npm run omega -- start --model qwen2.5-coder:7b --run-dir runs/gitproxy-live
+```
+
+Use a fresh directory for `start`. To continue an interrupted run after it has written a checkpoint, use the same directory; do not run two processes against it at once. Resume uses the saved mode and model, not new CLI settings:
+
+```sh
+npm run omega -- resume --run-dir runs/gitproxy-offline
+```
+
+- `checkpoint.json` holds the latest real Omega snapshot, atomically replaced at each persisted boundary. Resume skips committed stages and may repeat an interrupted read-only check.
+- `audit.json` records stage starts and outcomes by Omega invocation ID. A recorded start (or even finish) is not proof of a checkpoint commit; use the snapshot's completed stages to distinguish committed work from work repeated on resume.
+- `result.json` separates machine evidence and verdict from advisory notes. An unexpected or incomplete machine result exits nonzero; unavailable advisory notes alone do not.
+
+`npm test` includes an offline crash/resume test that kills a child process inside an artifact check, then verifies a separate process resumes the saved checkpoint without rerunning committed checks. Sonar integration and scheduling are not part of this workflow.

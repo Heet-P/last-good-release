@@ -1,0 +1,42 @@
+diff --git a/package.json b/package.json
+index 0ac2f17..f946179 100644
+--- a/package.json
++++ b/package.json
+@@ -93,6 +93,7 @@
+   },
+   "files": [
+     "dist",
++    "build",
+     "config.schema.json",
+     "NOTICE"
+   ],
+diff --git a/src/service/index.ts b/src/service/index.ts
+index 831a1c0..82654b9 100644
+--- a/src/service/index.ts
++++ b/src/service/index.ts
+@@ -138,7 +138,15 @@ async function createApp(proxy: Proxy): Promise<Express> {
+   // configuration of passport is async
+   // Before we can bind the routes - we need the passport strategy
+   const passport = await configure();
+-  const absBuildPath = path.join(__dirname, '../../build');
++  const serviceRoot = path.resolve(__dirname, '../..');
++  const localBuildPath = path.join(serviceRoot, 'build');
++  const packageBuildPath = path.resolve(serviceRoot, '../build');
++  // Source and Docker use the nearby build directory; npm ships build/ beside dist/.
++  const absBuildPath =
++    !fs.existsSync(path.join(serviceRoot, 'package.json')) &&
++    fs.existsSync(path.join(packageBuildPath, 'index.html'))
++      ? packageBuildPath
++      : localBuildPath;
+   app.use(cors(corsOptions));
+   app.set('trust proxy', 1);
+   app.use(limiter);
+@@ -177,7 +185,7 @@ async function createApp(proxy: Proxy): Promise<Express> {
+   app.use('/', routes(proxy));
+   app.use('/', express.static(absBuildPath));
+   app.get('/*path', (_req, res) => {
+-    res.sendFile(path.join(`${absBuildPath}/index.html`));
++    res.sendFile(path.join(absBuildPath, 'index.html'));
+   });
+ 
+   return app;

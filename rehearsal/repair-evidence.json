@@ -1,0 +1,35 @@
+{
+    "sourceCommit":  "2f6bd7cceda3c8a7600234ec2f414103fa6b569b",
+    "tirionSession":  "sess_5c1de34abd9fd4eb",
+    "artifactSha256":  "ae397b259c950940800cbd875a7afbd9ba3f7969d48d53019d8e6f32e4658346",
+    "observedAt":  "2026-12-17T04:31:09.8488031+00:00",
+    "verification":  {
+                         "check":  "installed-web-ui",
+                         "releases":  [
+                                          {
+                                              "version":  "1.19.2",
+                                              "endpoint":  "http://127.0.0.1:8080/",
+                                              "expectedStatus":  200,
+                                              "status":  200,
+                                              "rendersUi":  true,
+                                              "passed":  true
+                                          },
+                                          {
+                                              "version":  "2.1.0",
+                                              "endpoint":  "http://127.0.0.1:8080/",
+                                              "expectedStatus":  404,
+                                              "status":  404,
+                                              "rendersUi":  false,
+                                              "passed":  true
+                                          },
+                                          {
+                                              "version":  "repaired",
+                                              "endpoint":  "http://127.0.0.1:8080/",
+                                              "expectedStatus":  200,
+                                              "status":  200,
+                                              "rendersUi":  true,
+                                              "passed":  true
+                                          }
+                                      ]
+                     }
+}

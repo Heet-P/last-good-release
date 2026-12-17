@@ -7,8 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 const execute = promisify(execFile);
-const registry = 'https://registry.npmjs.org';
-const cases = [
+export const gitProxyReleases = [
   { version: '1.19.2', role: 'prior-release', expectedUi: true },
   { version: '2.1.0', role: 'broken-release', expectedUi: false },
   { version: '2.1.1', role: 'upstream-fix-control', expectedUi: true }
@@ -22,22 +21,55 @@ export function classifyUi(tarListing) {
   return { index: index ?? null, css, hasUi: Boolean(index && css.length) };
 }
 
-async function getRegistryResponse(url) {
-  if (new URL(url).origin !== registry) {
-    throw new Error('Expected an npm registry URL');
-  }
-  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+function checkRegistryResponse(response, url) {
   if (!response.ok) {
     throw new Error(`npm registry returned HTTP ${response.status} for ${url}`);
   }
   return response;
 }
 
+async function readRegistryDist(response, metadataUrl, tarballUrl) {
+  const { dist } = await checkRegistryResponse(response, metadataUrl).json();
+  if (dist?.tarball !== tarballUrl) {
+    throw new Error(`Registry tarball URL mismatch; expected ${tarballUrl}`);
+  }
+  return dist;
+}
+
+async function downloadPublishedRelease(version) {
+  switch (version) {
+    case '1.19.2': {
+      const metadataUrl = 'https://registry.npmjs.org/@finos%2fgit-proxy/1.19.2';
+      const tarballUrl = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-1.19.2.tgz';
+      const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      const dist = await readRegistryDist(metadata, metadataUrl, tarballUrl);
+      const download = await fetch(tarballUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      return { dist, download, tarballUrl };
+    }
+    case '2.1.0': {
+      const metadataUrl = 'https://registry.npmjs.org/@finos%2fgit-proxy/2.1.0';
+      const tarballUrl = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-2.1.0.tgz';
+      const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      const dist = await readRegistryDist(metadata, metadataUrl, tarballUrl);
+      const download = await fetch(tarballUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      return { dist, download, tarballUrl };
+    }
+    case '2.1.1': {
+      const metadataUrl = 'https://registry.npmjs.org/@finos%2fgit-proxy/2.1.1';
+      const tarballUrl = 'https://registry.npmjs.org/@finos/git-proxy/-/git-proxy-2.1.1.tgz';
+      const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      const dist = await readRegistryDist(metadata, metadataUrl, tarballUrl);
+      const download = await fetch(tarballUrl, { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      return { dist, download, tarballUrl };
+    }
+    default:
+      throw new Error('Unsupported GitProxy release version');
+  }
+}
+
 export async function inspectGitProxyRelease(release) {
-  const metadata = await getRegistryResponse(`${registry}/@finos%2fgit-proxy/${release.version}`);
-  const { dist } = await metadata.json();
-  const download = await getRegistryResponse(dist.tarball);
-  const tarball = Buffer.from(await download.arrayBuffer());
+  const { dist, download, tarballUrl } = await downloadPublishedRelease(release.version);
+  const tarball = Buffer.from(await checkRegistryResponse(download, tarballUrl).arrayBuffer());
   const integrity = 'sha512-' + createHash('sha512').update(tarball).digest('base64');
   if (dist.integrity !== integrity) {
     throw new Error(`Registry integrity mismatch for GitProxy ${release.version}`);
@@ -48,14 +80,14 @@ export async function inspectGitProxyRelease(release) {
     const file = join(scratch, 'package.tgz');
     await writeFile(file, tarball);
     const { stdout } = await execute('tar', ['-tzf', file], { timeout: 15_000 });
-    return { ...release, integrity, tarballUrl: dist.tarball, ...classifyUi(stdout) };
+    return { ...release, integrity, tarballUrl, ...classifyUi(stdout) };
   } finally {
     await rm(scratch, { recursive: true, force: true });
   }
 }
 
 async function main() {
-  const releases = await Promise.all(cases.map(inspectGitProxyRelease));
+  const releases = await Promise.all(gitProxyReleases.map(inspectGitProxyRelease));
   console.log(JSON.stringify({ check: 'published-tarball-contents', releases }, null, 2));
   if (releases.some(release => release.hasUi !== release.expectedUi)) {
     process.exitCode = 1;

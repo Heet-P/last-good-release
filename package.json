@@ -4,9 +4,15 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "replay": "node src/gitproxy-replay.mjs",
+    "omega": "node src/omega-release.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.0"
   }
 }
