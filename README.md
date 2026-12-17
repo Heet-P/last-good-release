@@ -16,4 +16,6 @@ These observations come from the published tarballs. The artifact check confirms
 
 ## Development
 
-The project uses Tirion as the coding agent. Codex assists with orchestration design, independent verification, repo setup, and documentation. Omega will run the overnight workflow, and SonarQube Cloud will provide code quality results.
+With Node.js 24 and `tar` on your PATH, run `npm test` for the classifier tests and `npm run replay` for the live registry check. The replay lists archive members without extracting them and prints the evidence as JSON. It exits with a failure if the three artifacts differ from the expected results.
+
+Tirion was used to plan the first slice. Codex implemented and verified the baseline artifact check after the first local-model session returned a draft without file edits. The planned overnight workflow will run on Omega and use SonarQube Cloud for code quality results.
