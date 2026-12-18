@@ -10,7 +10,9 @@
   "scripts": {
     "replay": "node src/gitproxy-replay.mjs",
     "omega": "node src/omega-release.mjs",
-    "test": "node --test"
+    "omega:repair": "node src/omega-repair.mjs",
+    "sonar:gate": "node src/sonar-gate.mjs",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.0"

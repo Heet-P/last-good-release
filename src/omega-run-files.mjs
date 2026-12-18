@@ -24,11 +24,12 @@ async function checkFile(path) {
   return entry;
 }
 
-function runFile(path, checkDirectories) {
+function runFile(path, checkDirectories, format = 'json') {
   return {
-    async read() {
+    async read({ optional = false } = {}) {
       await checkDirectories();
       const entry = await checkFile(path);
+      if (!entry && optional) return null;
       if (!entry) throw new Error(`Missing run file: ${path}`);
       const file = await open(path, readFlags);
       try {
@@ -37,7 +38,9 @@ function runFile(path, checkDirectories) {
           throw new Error(`Run file changed while opening: ${path}`);
         }
         await checkDirectories();
-        return JSON.parse(await file.readFile('utf8'));
+        if (format === 'binary') return await file.readFile();
+        const text = await file.readFile('utf8');
+        return format === 'text' ? text : JSON.parse(text);
       } finally {
         await file.close();
       }
@@ -49,7 +52,7 @@ function runFile(path, checkDirectories) {
       const file = await open(temporary, 'wx', 0o600);
       try {
         try {
-          await file.writeFile(`${JSON.stringify(value, null, 2)}\n`);
+          await file.writeFile(format === 'json' ? `${JSON.stringify(value, null, 2)}\n` : value);
           await file.sync();
         } finally {
           await file.close();
@@ -89,7 +92,15 @@ export async function openRunFiles(runId, resume, workspaceRoot = repositoryRoot
     await checkDirectory(root);
     await checkDirectory(directory);
   };
-  const files = {};
+  const files = {
+    directory,
+    artifact(name, format = 'json') {
+      if (!/^[a-z0-9-]+\.[a-z0-9]+$/i.test(name) || !['json', 'text', 'binary'].includes(format)) {
+        throw new Error('Invalid run artifact name or format.');
+      }
+      return runFile(join(directory, name), checkDirectories, format);
+    }
+  };
   for (const name of ['checkpoint', 'audit', 'result']) {
     const path = join(directory, `${name}.json`);
     await checkFile(path);

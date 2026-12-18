@@ -29,6 +29,12 @@ docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,noexec,size=64
 
 Tirion patched the source of GitProxy 2.1.0 in an isolated checkout. We built and packed that checkout, installed the resulting tarball, and ran the same HTTP check with the repaired package in place of the upstream control. The published 2.1.0 returned HTTP 404 and the locally repaired 2.1.0 returned HTTP 200 with the dashboard HTML. The evidence records the upstream commit, Tirion session, package checksum, and observed responses. The patch applies to [GitProxy v2.1.0](https://github.com/finos/git-proxy/tree/v2.1.0) under GitProxy’s Apache-2.0 license. [Patch](rehearsal/gitproxy-2.1.0-tirion.patch) · [Verification evidence](rehearsal/repair-evidence.json)
 
+## SonarQube Cloud gate
+
+Run `npm run sonar:gate -- <full-sha>` to check a 40-character hexadecimal commit SHA for the public `Heet-P_last-good-release` project on SonarQube Cloud EU. The standalone reader checks the latest 50 analyses on `main` and looks up the gate by the ID of the exact revision match. It never substitutes another commit's gate result.
+
+The reader prints JSON with `sha`, `analysisId` (`null` if none was found), and `status`. Only `passed` exits 0. A rejected gate is `failed`; no matching analysis or no gate (`NONE`) is `pending`; invalid input or an upstream error sets `status` to `error` and includes an `error` message. Import `readSonarGate` from `src/sonar-gate.mjs` to get the same result in code. It accepts an optional `{ fetch }` for offline testing.
+
 ## Omega workflow
 
 The workflow runs the three artifact checks in order: prior release, broken release, and upstream positive control. **Release Investigator** explains the evidence; **Verification Reviewer** checks that explanation against the same evidence. Neither agent has tools, and their notes cannot change the machine verdict. This workflow checks tarball contents and integrity in live mode, not the installed UI over HTTP. It does not produce a repair; 2.1.1 is always the upstream positive control.
@@ -58,3 +64,16 @@ npm run omega -- resume --run-id gitproxy-offline
 - `result.json` separates machine evidence and verdict from advisory notes. An unexpected or incomplete machine result exits nonzero; unavailable advisory notes alone do not.
 
 `npm test` includes an offline crash/resume test that kills a child process inside an artifact check, then verifies a separate process resumes the saved checkpoint without rerunning committed checks. Sonar integration and scheduling are not part of this workflow.
+
+## Run the GitProxy repair
+
+Install dependencies with `npm ci`, start Docker, and make sure Git, npm, and an authenticated Tirion CLI are available. A live repair uses the public GitProxy and npm repositories and the model configured in Tirion. The package starts inside a read-only, unprivileged container with networking disabled.
+
+```sh
+npm run omega:repair -- start --run-id gitproxy-repair-01
+npm run omega:repair -- resume --run-id gitproxy-repair-01
+```
+
+Omega first checks the published installations. It gives the observed failure to Tirion in an isolated checkout of GitProxy 2.1.0, saves the resulting patch, then applies it to a fresh checkout to rebuild and pack the candidate. It installs that tarball and repeats the HTTP probe before writing `result.json` and `morning-report.md` under `runs/gitproxy-repair-01`. The run directory also holds the audit log, patch, candidate tarball, and checkpoints. If the process stops before Tirion's result is saved, start a new run ID for a fresh checkout. Once the result is saved, resume reuses the patch.
+
+Add `--orchestrator-sha <full-sha>` to `start` to record the SonarQube verdict for an exact commit on Last Good Release's `main`. The GitProxy candidate's gate remains pending until the patched source gets its own SonarQube analysis. The report records both results and keeps merge readiness false while that analysis is pending.
