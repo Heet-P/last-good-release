@@ -8,7 +8,12 @@ CMD ["node", "/probe/gitproxy-http.mjs"]
 FROM published AS candidate
 USER root
 COPY candidate.tgz /tmp/candidate.tgz
-RUN mkdir candidate && npm install --prefix candidate --ignore-scripts --no-audit --no-fund /tmp/candidate.tgz
+# Validation permits only the package.json files allowlist to change, so reuse the resolved 2.1.0 tree.
+RUN --network=none package_dir=/probe/candidate/node_modules/@finos/git-proxy \
+    && cp -a /probe/2.1.0 /probe/candidate \
+    && rm -rf "$package_dir" \
+    && mkdir "$package_dir" \
+    && tar -xzf /tmp/candidate.tgz -C "$package_dir" --strip-components=1 --no-same-owner --no-same-permissions
 USER node
 CMD ["node", "/probe/gitproxy-http.mjs", "--candidate"]
 
