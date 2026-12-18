@@ -3,13 +3,15 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { pathToFileURL } from 'node:url';
 
-const endpoint = 'http://127.0.0.1:8080/';
-const releases = [
+export const endpoint = 'http://127.0.0.1:8080/';
+export const publishedSlots = [
   { version: '1.19.2', expectedStatus: 200 },
   { version: '2.1.0', expectedStatus: 404 },
   { version: '2.1.1', expectedStatus: 200 }
 ];
+export const candidateSlot = { version: 'candidate', installedVersion: '2.1.0', expectedStatus: 200 };
 
 async function waitForUi(child) {
   const deadline = Date.now() + 12_000;
@@ -24,9 +26,13 @@ async function waitForUi(child) {
   throw new Error(`GitProxy UI did not respond at ${endpoint}`);
 }
 
-async function inspectInstalledRelease({ version, expectedStatus }) {
+async function inspectInstalledRelease({ version, installedVersion = version, expectedStatus }) {
   const packageDir = `/probe/${version}/node_modules/@finos/git-proxy`;
   const manifest = JSON.parse(await readFile(join(packageDir, 'package.json'), 'utf8'));
+  const result = { version, installedVersion: manifest.version, endpoint, expectedStatus };
+  if (manifest.name !== '@finos/git-proxy' || manifest.version !== installedVersion) {
+    return { ...result, passed: false, error: 'Wrong package installed in probe slot' };
+  }
   const directory = await mkdtemp(join(tmpdir(), 'last-good-release-'));
   const child = spawn(process.execPath, [join(packageDir, manifest.bin['git-proxy'])], {
     cwd: directory,
@@ -45,9 +51,9 @@ async function inspectInstalledRelease({ version, expectedStatus }) {
     const html = await response.text();
     const rendersUi = response.status === 200 && /\bMaterial Dashboard React\b/.test(html);
     const passed = response.status === expectedStatus && rendersUi === (expectedStatus === 200);
-    return { version, endpoint, expectedStatus, status: response.status, rendersUi, passed };
+    return { ...result, status: response.status, rendersUi, passed };
   } catch (error) {
-    return { version, endpoint, expectedStatus, passed: false, error: error.message, logs };
+    return { ...result, passed: false, error: error.message, logs };
   } finally {
     if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
     await closed;
@@ -55,7 +61,20 @@ async function inspectInstalledRelease({ version, expectedStatus }) {
   }
 }
 
-const results = [];
-for (const release of releases) results.push(await inspectInstalledRelease(release));
-console.log(JSON.stringify({ check: 'installed-web-ui', releases: results }, null, 2));
-if (results.some(result => !result.passed)) process.exitCode = 1;
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = process.argv.slice(2);
+  if (args.length && (args.length !== 1 || args[0] !== '--candidate')) {
+    throw new Error('Expected no arguments or --candidate');
+  }
+  const slots = args.length ? [...publishedSlots, candidateSlot] : publishedSlots;
+  const results = [];
+  for (const release of slots) {
+    try {
+      results.push(await inspectInstalledRelease(release));
+    } catch (error) {
+      results.push({ ...release, endpoint, passed: false, error: error.message });
+    }
+  }
+  console.log(JSON.stringify({ check: 'installed-web-ui', releases: results }, null, 2));
+  if (results.some(result => !result.passed)) process.exitCode = 1;
+}
