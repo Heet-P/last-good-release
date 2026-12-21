@@ -2,6 +2,8 @@
 
 Last Good Release is a Night Shift project for npm maintainers. It rehearses an installation before release and records evidence a maintainer can use to review a repair.
 
+Built with Tirion, with Codex used for independent verification and submission preparation. The agents run on Future AGI's Omega framework.
+
 ## First case
 
 FINOS GitProxy 2.1.0 shipped without its built web UI. GitProxy 1.19.2 and 2.1.1 provide published comparison artifacts. The 2.1.1 release already contains the upstream fix, so it serves as a positive control for this historical replay. [Upstream incident](https://github.com/finos/git-proxy/issues/1704) · [Fixed release](https://github.com/finos/git-proxy/releases/tag/v2.1.1)
@@ -64,6 +66,23 @@ npm run omega -- resume --run-id gitproxy-offline
 - `result.json` separates machine evidence and verdict from advisory notes. An unexpected or incomplete machine result exits nonzero; unavailable advisory notes alone do not.
 
 `npm test` includes an offline crash/resume test that kills a child process inside an artifact check, then verifies a separate process resumes the saved checkpoint without rerunning committed checks. Sonar integration and scheduling are not part of this workflow.
+
+## Overnight Night Shift
+
+Keep the machine awake, and have Ollama serving the installed model on `127.0.0.1:11434`. The shift also needs `tar` and access to the public npm registry. It does not use Docker, credentials, or the repair workflow. Use a fresh run ID each time:
+
+```sh
+npm run omega:shift -- --run-id gitproxy-rehearsal-01 --model qwen2.5-coder:7b --duration-minutes 2 --interval-minutes 1
+npm run omega:shift -- --run-id gitproxy-overnight-01 --model qwen2.5-coder:7b
+```
+
+The defaults are 390 minutes (6h30m) and a 30-minute interval: an immediate check, 12 regular checks, and one final check starting at or after 390 real elapsed minutes. Use `--duration-minutes 360` for six hours. The two-minute rehearsal schedules three checks; if a live check takes too long, the rehearsal will report a miss instead of compressing the schedule. Finish time can be later than the deadline because the final check performs real work.
+
+Each check first does a fresh `GET` of the fixed `@finos/git-proxy` npm `latest` metadata endpoint with a 10-second timeout. It compares the version to the preceding **successful** observation, even if a request failed in between. A version change is a finding, not a failure. Separately, each check calls the live Omega workflow with both Ollama agents and checksum evidence for the three **historical** releases. Repeated historical results are not new repair work, and a latest-version observation does not verify that version's artifact or installed UI.
+
+The schedule is anchored to the start on a monotonic clock, not to when the previous check finishes. Jobs never overlap. The start window is the smaller of five seconds and 10% of the interval. Expired regular slots are logged as missed, never replayed; the final check still runs if late. Wall-clock timestamps and monotonic elapsed times are both recorded, and divergence over five seconds is flagged. The command exits nonzero for missed or late checks, timing divergence, or incomplete work (registry errors, missing or unexpected historical evidence, or unavailable Ollama advisory results). No parent shift resume is supported: an interrupted shift leaves evidence but cannot be counted as complete.
+
+All output is under `runs/<run-id>/`. Open `morning-report.md` first for the latest version, changes, check counts, errors, and oldest/newest observations. `summary.json` holds the same outcome in machine-readable form. `shift-log.json` is an atomically updated chronological log; if the process stops early, inspect it for the last recorded action. Each attempted child uses its own `tick-NNNN/` directory for Omega's checkpoint, audit, and result; the parent log and summary record the storage ID and the Omega workflow run ID when reported.
 
 ## Run the GitProxy repair
 

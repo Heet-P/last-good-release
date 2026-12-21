@@ -106,10 +106,12 @@ function validateSettings(settings) {
 }
 
 export async function runReleaseWorkflow({
-  runId, settings, resume = false, workspaceRoot, inspectFixture = inspectOfflineRelease
+  runId, settings, resume = false, workspaceRoot, parentRunFiles, inspectFixture = inspectOfflineRelease
 }) {
   if (!resume) validateSettings(settings);
-  const files = await openRunFiles(runId, resume, workspaceRoot);
+  const files = parentRunFiles
+    ? await parentRunFiles.openChild(runId, resume)
+    : await openRunFiles(runId, resume, workspaceRoot);
   const saved = resume ? await files.checkpoint.read() : null;
   if (resume) {
     if (saved?.format !== 1 || saved.workflowId !== workflowId || saved.workflowVersion !== workflowVersion) {

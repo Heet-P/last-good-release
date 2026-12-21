@@ -49,6 +49,23 @@ test('writes under runs, resumes the same ID and never overwrites an existing ru
   assert.deepEqual(await readdir(join(root, 'runs', id)), ['checkpoint.json']);
 });
 
+test('nested child runs validate IDs and recheck their ancestors before any write', async t => {
+  const root = await workspace(t);
+  const parent = await openRunFiles('parent', false, root);
+  assert.throws(() => parent.openChild('../escape'), /Invalid run ID/);
+  const child = await parent.openChild('tick-0001');
+  await child.result.write({ ok: true });
+  assert.deepEqual(await (await parent.openChild('tick-0001', true)).result.read(), { ok: true });
+  await assert.rejects(parent.openChild('tick-0001'), { code: 'EEXIST' });
+  const moved = join(root, 'runs', 'moved');
+  await rename(parent.directory, moved);
+  await writeFile(parent.directory, 'not a directory');
+  await assert.rejects(parent.openChild('tick-0002'), /Run path must be a real directory/);
+  await assert.rejects(child.result.write({ ok: false }), /Run path must be a real directory/);
+  assert.deepEqual(await readdir(moved), ['tick-0001']);
+  assert.equal(await readFile(parent.directory, 'utf8'), 'not a directory');
+});
+
 test('rejects linked runs roots and run directories without touching their targets', async t => {
   const root = await workspace(t);
   const target = await workspace(t);

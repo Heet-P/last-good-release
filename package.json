@@ -10,6 +10,7 @@
   "scripts": {
     "replay": "node src/gitproxy-replay.mjs",
     "omega": "node src/omega-release.mjs",
+    "omega:shift": "node src/omega-shift.mjs",
     "omega:repair": "node src/omega-repair.mjs",
     "sonar:gate": "node src/sonar-gate.mjs",
     "test": "node --test \"test/*.test.mjs\""

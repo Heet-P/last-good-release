@@ -69,31 +69,42 @@ function runFile(path, checkDirectories, format = 'json') {
   };
 }
 
-// Only programmatic callers (e.g. tests) can supply a trusted workspace root.
-export async function openRunFiles(runId, resume, workspaceRoot = repositoryRoot) {
+function validateRunId(runId) {
   if (typeof runId !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(runId)
       || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(runId)) {
     throw new Error('Invalid run ID: use 1–64 ASCII letters, digits, hyphens or underscores, starting with a letter or digit; no reserved device names.');
   }
-  const root = join(await realpath(workspaceRoot), 'runs');
-  const directory = resolve(root, runId);
-  if (!directory.startsWith(root + sep)) throw new Error('Run directory must be beneath the runs root.');
+}
 
+// Only programmatic callers (e.g. tests) can supply a trusted workspace root.
+export async function openRunFiles(runId, resume, workspaceRoot = repositoryRoot) {
+  validateRunId(runId);
+  const root = join(await realpath(workspaceRoot), 'runs');
   if (!resume) {
     await mkdir(root).catch(error => {
       if (error.code !== 'EEXIST') throw error;
     });
   }
-  await checkDirectory(root);
+  return openRunDirectory(root, runId, resume, () => checkDirectory(root));
+}
+
+async function openRunDirectory(root, runId, resume, checkRoot) {
+  const directory = resolve(root, runId);
+  if (!directory.startsWith(root + sep)) throw new Error('Run directory must be beneath its parent.');
+  await checkRoot();
   // A fresh run must not replace another run's evidence.
   if (!resume) await mkdir(directory, { mode: 0o700 });
   await checkDirectory(directory);
   const checkDirectories = async () => {
-    await checkDirectory(root);
+    await checkRoot();
     await checkDirectory(directory);
   };
   const files = {
     directory,
+    openChild(id, resume = false) {
+      validateRunId(id);
+      return openRunDirectory(directory, id, resume, checkDirectories);
+    },
     artifact(name, format = 'json') {
       if (!/^[a-z0-9-]+\.[a-z0-9]+$/i.test(name) || !['json', 'text', 'binary'].includes(format)) {
         throw new Error('Invalid run artifact name or format.');
