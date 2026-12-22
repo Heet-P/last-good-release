@@ -1,0 +1,31 @@
+diff --git a/package.json b/package.json
+index 0ac2f17cac0a0b484537ca1ce581888de08e5ebb..f9461796ede6cdac451dfac1ad347d4eb16ff69b 100644
+--- a/package.json
++++ b/package.json
+@@ -93,6 +93,7 @@
+   },
+   "files": [
+     "dist",
++    "build",
+     "config.schema.json",
+     "NOTICE"
+   ],
+diff --git a/src/service/index.ts b/src/service/index.ts
+index 831a1c0fb58b0f33c8eeaa110ee8658ce9666fd1..cec079cb9252428bad265b34ab9cf6a508948e74 100644
+--- a/src/service/index.ts
++++ b/src/service/index.ts
+@@ -138,7 +138,13 @@ async function createApp(proxy: Proxy): Promise<Express> {
+   // configuration of passport is async
+   // Before we can bind the routes - we need the passport strategy
+   const passport = await configure();
+-  const absBuildPath = path.join(__dirname, '../../build');
++  const localBuildPath = path.join(__dirname, '../../build');
++  // Source runs use build/ directly, and the repository Docker image copies it into dist/.
++  const absBuildPath =
++    fs.existsSync(path.join(__dirname, '../../package.json')) ||
++    fs.existsSync(path.join(localBuildPath, 'index.html'))
++      ? localBuildPath
++      : path.join(__dirname, '../../../build');
+   app.use(cors(corsOptions));
+   app.set('trust proxy', 1);
+   app.use(limiter);

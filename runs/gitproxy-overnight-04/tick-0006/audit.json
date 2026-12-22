@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "workflow.started",
+    "timestamp": "2026-12-21T22:07:01.553Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:07:01.560Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 0,
+    "nodeId": "input"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:07:01.565Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 0,
+    "nodeId": "input",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:07:01.574Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 1,
+    "nodeId": "check-prior-release"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:07:03.274Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 1,
+    "nodeId": "check-prior-release",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:07:03.290Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 2,
+    "nodeId": "check-broken-release"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:07:04.159Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 2,
+    "nodeId": "check-broken-release",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:07:04.173Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 3,
+    "nodeId": "check-upstream-fix-control"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:07:05.632Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 3,
+    "nodeId": "check-upstream-fix-control",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:07:05.644Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 4,
+    "nodeId": "release-investigator"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:07:57.719Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 4,
+    "nodeId": "release-investigator",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:07:57.738Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 5,
+    "nodeId": "verification-reviewer"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:08:21.636Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 5,
+    "nodeId": "verification-reviewer",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.step.started",
+    "timestamp": "2026-12-21T22:08:21.656Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 6,
+    "nodeId": "machine-evidence"
+  },
+  {
+    "kind": "workflow.step.finished",
+    "timestamp": "2026-12-21T22:08:21.666Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+    "superstep": 6,
+    "nodeId": "machine-evidence",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "kind": "workflow.finished",
+    "timestamp": "2026-12-21T22:08:21.693Z",
+    "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6"
+  }
+]

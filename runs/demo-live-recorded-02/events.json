@@ -1,0 +1,50 @@
+[
+  {
+    "at": "2026-12-22T01:23:41.624388+00:00",
+    "event": "start",
+    "pid": 17264,
+    "command": [
+      "node",
+      "src/omega-release.mjs",
+      "start",
+      "--model",
+      "qwen2.5-coder:7b",
+      "--run-id",
+      "demo-live-recorded-02"
+    ]
+  },
+  {
+    "at": "2026-12-22T01:23:47.598892+00:00",
+    "event": "process-killed",
+    "pid": 17264,
+    "exitCode": 1,
+    "completedChecks": [
+      "check-prior-release",
+      "check-broken-release",
+      "check-upstream-fix-control"
+    ]
+  },
+  {
+    "at": "2026-12-22T01:23:53.115310+00:00",
+    "event": "resume",
+    "pid": 16544,
+    "command": [
+      "node",
+      "src/omega-release.mjs",
+      "resume",
+      "--run-id",
+      "demo-live-recorded-02"
+    ]
+  },
+  {
+    "at": "2026-12-22T01:25:45.033385+00:00",
+    "event": "resume-verified",
+    "pid": 16544,
+    "stagesStartedAfterResume": [
+      "release-investigator",
+      "verification-reviewer",
+      "machine-evidence"
+    ],
+    "workflowRunId": "workflow_run_1415bb89-1db7-4e71-a972-8cf67c97ab3f"
+  }
+]

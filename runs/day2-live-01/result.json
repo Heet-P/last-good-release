@@ -1,0 +1,115 @@
+{
+  "mode": "live",
+  "workflowRunId": "workflow_run_0bd7d48b-c2e4-41a3-b163-e8f3272f51d7",
+  "workflowStatus": "succeeded",
+  "sourceCommit": "2f6bd7cceda3c8a7600234ec2f414103fa6b569b",
+  "machineVerdict": "candidate-http-verified",
+  "baseline": {
+    "imageId": "sha256:fce6594528715fc7167d5e640bbd71fe86399034d01db0572bd78ca15a204fdf",
+    "exitCode": 0,
+    "http": {
+      "check": "installed-web-ui",
+      "releases": [
+        {
+          "version": "1.19.2",
+          "installedVersion": "1.19.2",
+          "endpoint": "http://127.0.0.1:8080/",
+          "expectedStatus": 200,
+          "status": 200,
+          "rendersUi": true,
+          "passed": true
+        },
+        {
+          "version": "2.1.0",
+          "installedVersion": "2.1.0",
+          "endpoint": "http://127.0.0.1:8080/",
+          "expectedStatus": 404,
+          "status": 404,
+          "rendersUi": false,
+          "passed": true
+        },
+        {
+          "version": "2.1.1",
+          "installedVersion": "2.1.1",
+          "endpoint": "http://127.0.0.1:8080/",
+          "expectedStatus": 200,
+          "status": 200,
+          "rendersUi": true,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "repair": {
+    "sourceCommit": "2f6bd7cceda3c8a7600234ec2f414103fa6b569b",
+    "tirionSessionId": "sess_0c4256f314cc837d",
+    "patch": "gitproxy-repair.patch",
+    "patchSha256": "672d82279d17d997a9e0aa69df53482fa69c976bbbcae4fa7c7083bdbfd4b7b0"
+  },
+  "candidate": {
+    "artifact": "candidate.tgz",
+    "sha256": "924260a12b4159c8a20fec483043353cfbc0d40d40eb758865cdf84b8207bc62",
+    "probe": {
+      "imageId": "sha256:6ef6afbf0b52d94f61e23862d3164d1d063de7991ada1130ce3068213864c8ae",
+      "exitCode": 0,
+      "http": {
+        "check": "installed-web-ui",
+        "releases": [
+          {
+            "version": "1.19.2",
+            "installedVersion": "1.19.2",
+            "endpoint": "http://127.0.0.1:8080/",
+            "expectedStatus": 200,
+            "status": 200,
+            "rendersUi": true,
+            "passed": true
+          },
+          {
+            "version": "2.1.0",
+            "installedVersion": "2.1.0",
+            "endpoint": "http://127.0.0.1:8080/",
+            "expectedStatus": 404,
+            "status": 404,
+            "rendersUi": false,
+            "passed": true
+          },
+          {
+            "version": "2.1.1",
+            "installedVersion": "2.1.1",
+            "endpoint": "http://127.0.0.1:8080/",
+            "expectedStatus": 200,
+            "status": 200,
+            "rendersUi": true,
+            "passed": true
+          },
+          {
+            "version": "candidate",
+            "installedVersion": "2.1.0",
+            "endpoint": "http://127.0.0.1:8080/",
+            "expectedStatus": 200,
+            "status": 200,
+            "rendersUi": true,
+            "passed": true
+          }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "orchestrator": {
+      "sha": "ef18535b1b13399314328a8e5a01177240ee062b",
+      "analysisId": "b59b4bc2-a60c-4420-90fc-f72634a19f68",
+      "status": "passed",
+      "project": "Heet-P_last-good-release",
+      "branch": "main",
+      "scope": "orchestrator-only"
+    },
+    "candidate": {
+      "project": "FINOS GitProxy",
+      "status": "pending",
+      "reason": "No PR scan bound to this candidate artifact."
+    }
+  },
+  "mergeReady": false,
+  "errors": []
+}

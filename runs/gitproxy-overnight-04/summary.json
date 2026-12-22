@@ -1,0 +1,1330 @@
+{
+  "runId": "gitproxy-overnight-04",
+  "settings": {
+    "mode": "live",
+    "model": "qwen2.5-coder:7b"
+  },
+  "durationMs": 23400000,
+  "intervalMs": 1800000,
+  "graceMs": 5000,
+  "plannedChecks": 14,
+  "started": {
+    "at": "2026-12-21T19:37:00.443Z",
+    "monotonicMs": 9004.7318,
+    "elapsedMs": 0,
+    "wallElapsedMs": 0
+  },
+  "deadlineAt": "2026-12-22T02:07:00.443Z",
+  "finished": {
+    "at": "2026-12-22T02:08:07.664Z",
+    "monotonicMs": 23476225.9993,
+    "elapsedMs": 23467221.2675,
+    "wallElapsedMs": 23467221
+  },
+  "status": "complete",
+  "issues": [],
+  "counts": {
+    "scheduled": 14,
+    "attempted": 14,
+    "completed": 14,
+    "missed": 0,
+    "late": 0,
+    "checksWithErrors": 0,
+    "errors": 0,
+    "registryObservations": 14,
+    "registryChanges": 0,
+    "historicalReports": 14
+  },
+  "elapsedMs": 23467221.2675,
+  "wallElapsedMs": 23467221,
+  "maxClockDriftMs": 2.5970000000670552,
+  "oldestRegistryObservation": {
+    "childRunId": "tick-0001",
+    "status": "observed",
+    "version": "2.4.0",
+    "previousVersion": null,
+    "changed": false,
+    "started": {
+      "at": "2026-12-21T19:37:00.478Z",
+      "monotonicMs": 9039.1796,
+      "elapsedMs": 34.447799999999916,
+      "wallElapsedMs": 35
+    },
+    "finished": {
+      "at": "2026-12-21T19:37:01.296Z",
+      "monotonicMs": 9857.7209,
+      "elapsedMs": 852.9891000000007,
+      "wallElapsedMs": 853
+    }
+  },
+  "newestRegistryObservation": {
+    "childRunId": "tick-0014",
+    "status": "observed",
+    "version": "2.4.0",
+    "previousVersion": "2.4.0",
+    "changed": false,
+    "started": {
+      "at": "2026-12-22T02:07:00.468Z",
+      "monotonicMs": 23409029.8447,
+      "elapsedMs": 23400025.1129,
+      "wallElapsedMs": 23400025
+    },
+    "finished": {
+      "at": "2026-12-22T02:07:01.097Z",
+      "monotonicMs": 23409658.3609,
+      "elapsedMs": 23400653.6291,
+      "wallElapsedMs": 23400654
+    }
+  },
+  "oldestHistoricalReplay": {
+    "childRunId": "tick-0001",
+    "status": "reported",
+    "workflowRunId": "workflow_run_344361a7-39c8-40d1-a754-85418681d1c0",
+    "workflowStatus": "succeeded",
+    "machineVerdict": "matches-historical-replay",
+    "repair": "not-produced",
+    "releases": [
+      {
+        "role": "prior-release",
+        "version": "1.19.2",
+        "expectedUi": true,
+        "hasUi": true,
+        "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+      },
+      {
+        "role": "broken-release",
+        "version": "2.1.0",
+        "expectedUi": false,
+        "hasUi": false,
+        "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+      },
+      {
+        "role": "upstream-fix-control",
+        "version": "2.1.1",
+        "expectedUi": true,
+        "hasUi": true,
+        "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+      }
+    ],
+    "started": {
+      "at": "2026-12-21T19:37:01.306Z",
+      "monotonicMs": 9867.3492,
+      "elapsedMs": 862.617400000001,
+      "wallElapsedMs": 863
+    },
+    "finished": {
+      "at": "2026-12-21T19:38:39.832Z",
+      "monotonicMs": 108393.2695,
+      "elapsedMs": 99388.5377,
+      "wallElapsedMs": 99389
+    }
+  },
+  "newestHistoricalReplay": {
+    "childRunId": "tick-0014",
+    "status": "reported",
+    "workflowRunId": "workflow_run_ef9739d5-60af-40c7-86e7-ddb69b8bf068",
+    "workflowStatus": "succeeded",
+    "machineVerdict": "matches-historical-replay",
+    "repair": "not-produced",
+    "releases": [
+      {
+        "role": "prior-release",
+        "version": "1.19.2",
+        "expectedUi": true,
+        "hasUi": true,
+        "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+      },
+      {
+        "role": "broken-release",
+        "version": "2.1.0",
+        "expectedUi": false,
+        "hasUi": false,
+        "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+      },
+      {
+        "role": "upstream-fix-control",
+        "version": "2.1.1",
+        "expectedUi": true,
+        "hasUi": true,
+        "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+      }
+    ],
+    "started": {
+      "at": "2026-12-22T02:07:01.106Z",
+      "monotonicMs": 23409667.5634,
+      "elapsedMs": 23400662.8316,
+      "wallElapsedMs": 23400663
+    },
+    "finished": {
+      "at": "2026-12-22T02:08:07.643Z",
+      "monotonicMs": 23476204.8902,
+      "elapsedMs": 23467200.1584,
+      "wallElapsedMs": 23467200
+    }
+  },
+  "registryChanges": [],
+  "ticks": [
+    {
+      "slot": 0,
+      "kind": "initial",
+      "offsetMs": 0,
+      "scheduledAt": "2026-12-21T19:37:00.443Z",
+      "delayMs": 26.79069999999956,
+      "childRunId": "tick-0001",
+      "started": {
+        "at": "2026-12-21T19:37:00.470Z",
+        "monotonicMs": 9031.5225,
+        "elapsedMs": 26.79069999999956,
+        "wallElapsedMs": 27
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": null,
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T19:37:00.478Z",
+          "monotonicMs": 9039.1796,
+          "elapsedMs": 34.447799999999916,
+          "wallElapsedMs": 35
+        },
+        "finished": {
+          "at": "2026-12-21T19:37:01.296Z",
+          "monotonicMs": 9857.7209,
+          "elapsedMs": 852.9891000000007,
+          "wallElapsedMs": 853
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_344361a7-39c8-40d1-a754-85418681d1c0",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T19:37:01.306Z",
+          "monotonicMs": 9867.3492,
+          "elapsedMs": 862.617400000001,
+          "wallElapsedMs": 863
+        },
+        "finished": {
+          "at": "2026-12-21T19:38:39.832Z",
+          "monotonicMs": 108393.2695,
+          "elapsedMs": 99388.5377,
+          "wallElapsedMs": 99389
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T19:38:39.841Z",
+        "monotonicMs": 108401.9604,
+        "elapsedMs": 99397.2286,
+        "wallElapsedMs": 99398
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 1,
+      "kind": "regular",
+      "offsetMs": 1800000,
+      "scheduledAt": "2026-12-21T20:07:00.443Z",
+      "delayMs": 2.136600000085309,
+      "childRunId": "tick-0002",
+      "started": {
+        "at": "2026-12-21T20:07:00.446Z",
+        "monotonicMs": 1809006.8684,
+        "elapsedMs": 1800002.1366,
+        "wallElapsedMs": 1800003
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T20:07:00.454Z",
+          "monotonicMs": 1809014.2873,
+          "elapsedMs": 1800009.5555,
+          "wallElapsedMs": 1800011
+        },
+        "finished": {
+          "at": "2026-12-21T20:07:01.369Z",
+          "monotonicMs": 1809930.1876,
+          "elapsedMs": 1800925.4558,
+          "wallElapsedMs": 1800926
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_4fe5e8de-22bb-4632-80f5-cef83385597a",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T20:07:01.377Z",
+          "monotonicMs": 1809937.9563,
+          "elapsedMs": 1800933.2245,
+          "wallElapsedMs": 1800934
+        },
+        "finished": {
+          "at": "2026-12-21T20:08:38.025Z",
+          "monotonicMs": 1906586.3058,
+          "elapsedMs": 1897581.574,
+          "wallElapsedMs": 1897582
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T20:08:38.039Z",
+        "monotonicMs": 1906599.7765,
+        "elapsedMs": 1897595.0447,
+        "wallElapsedMs": 1897596
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 2,
+      "kind": "regular",
+      "offsetMs": 3600000,
+      "scheduledAt": "2026-12-21T20:37:00.443Z",
+      "delayMs": 12.766899999696761,
+      "childRunId": "tick-0003",
+      "started": {
+        "at": "2026-12-21T20:37:00.456Z",
+        "monotonicMs": 3609017.4987,
+        "elapsedMs": 3600012.7668999997,
+        "wallElapsedMs": 3600013
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T20:37:00.465Z",
+          "monotonicMs": 3609026.2217,
+          "elapsedMs": 3600021.4899,
+          "wallElapsedMs": 3600022
+        },
+        "finished": {
+          "at": "2026-12-21T20:37:01.118Z",
+          "monotonicMs": 3609679.4602,
+          "elapsedMs": 3600674.7284,
+          "wallElapsedMs": 3600675
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_dabf27ac-76e0-4f33-bb9b-1bbbb6e01092",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T20:37:01.125Z",
+          "monotonicMs": 3609686.4669,
+          "elapsedMs": 3600681.7350999997,
+          "wallElapsedMs": 3600682
+        },
+        "finished": {
+          "at": "2026-12-21T20:38:28.129Z",
+          "monotonicMs": 3696690.6451,
+          "elapsedMs": 3687685.9132999997,
+          "wallElapsedMs": 3687686
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T20:38:28.139Z",
+        "monotonicMs": 3696700.8614,
+        "elapsedMs": 3687696.1295999996,
+        "wallElapsedMs": 3687696
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 3,
+      "kind": "regular",
+      "offsetMs": 5400000,
+      "scheduledAt": "2026-12-21T21:07:00.443Z",
+      "delayMs": 43.402999999932945,
+      "childRunId": "tick-0004",
+      "started": {
+        "at": "2026-12-21T21:07:00.489Z",
+        "monotonicMs": 5409048.1348,
+        "elapsedMs": 5400043.403,
+        "wallElapsedMs": 5400046
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T21:07:00.594Z",
+          "monotonicMs": 5409155.1117,
+          "elapsedMs": 5400150.3799,
+          "wallElapsedMs": 5400151
+        },
+        "finished": {
+          "at": "2026-12-21T21:07:01.327Z",
+          "monotonicMs": 5409888.9941,
+          "elapsedMs": 5400884.2623,
+          "wallElapsedMs": 5400884
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_bc0951d1-77ec-4419-af44-709f0169d914",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T21:07:01.340Z",
+          "monotonicMs": 5409901.8576,
+          "elapsedMs": 5400897.1258,
+          "wallElapsedMs": 5400897
+        },
+        "finished": {
+          "at": "2026-12-21T21:08:04.073Z",
+          "monotonicMs": 5472633.354,
+          "elapsedMs": 5463628.6222,
+          "wallElapsedMs": 5463630
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T21:08:04.083Z",
+        "monotonicMs": 5472643.819,
+        "elapsedMs": 5463639.0872,
+        "wallElapsedMs": 5463640
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 4,
+      "kind": "regular",
+      "offsetMs": 7200000,
+      "scheduledAt": "2026-12-21T21:37:00.443Z",
+      "delayMs": 16.2214999999851,
+      "childRunId": "tick-0005",
+      "started": {
+        "at": "2026-12-21T21:37:00.459Z",
+        "monotonicMs": 7209020.9533,
+        "elapsedMs": 7200016.2215,
+        "wallElapsedMs": 7200016
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T21:37:00.469Z",
+          "monotonicMs": 7209030.8238,
+          "elapsedMs": 7200026.092,
+          "wallElapsedMs": 7200026
+        },
+        "finished": {
+          "at": "2026-12-21T21:37:01.187Z",
+          "monotonicMs": 7209748.0441,
+          "elapsedMs": 7200743.312299999,
+          "wallElapsedMs": 7200744
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_e7d3afe5-f581-4d2b-9f2b-69dd877bca67",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T21:37:01.199Z",
+          "monotonicMs": 7209760.8038,
+          "elapsedMs": 7200756.072,
+          "wallElapsedMs": 7200756
+        },
+        "finished": {
+          "at": "2026-12-21T21:38:22.401Z",
+          "monotonicMs": 7290961.7722,
+          "elapsedMs": 7281957.040399999,
+          "wallElapsedMs": 7281958
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T21:38:22.418Z",
+        "monotonicMs": 7290978.4864,
+        "elapsedMs": 7281973.7546,
+        "wallElapsedMs": 7281975
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 5,
+      "kind": "regular",
+      "offsetMs": 9000000,
+      "scheduledAt": "2026-12-21T22:07:00.443Z",
+      "delayMs": 5.318800000473857,
+      "childRunId": "tick-0006",
+      "started": {
+        "at": "2026-12-21T22:07:00.449Z",
+        "monotonicMs": 9009010.0506,
+        "elapsedMs": 9000005.3188,
+        "wallElapsedMs": 9000006
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T22:07:00.460Z",
+          "monotonicMs": 9009021.3803,
+          "elapsedMs": 9000016.648500001,
+          "wallElapsedMs": 9000017
+        },
+        "finished": {
+          "at": "2026-12-21T22:07:01.535Z",
+          "monotonicMs": 9010096.2681,
+          "elapsedMs": 9001091.536300002,
+          "wallElapsedMs": 9001092
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_9c92aef6-81b0-4d35-8a99-08c77fffd5f6",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T22:07:01.547Z",
+          "monotonicMs": 9010108.6556,
+          "elapsedMs": 9001103.9238,
+          "wallElapsedMs": 9001104
+        },
+        "finished": {
+          "at": "2026-12-21T22:08:21.711Z",
+          "monotonicMs": 9090272.1742,
+          "elapsedMs": 9081267.442400001,
+          "wallElapsedMs": 9081268
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T22:08:21.719Z",
+        "monotonicMs": 9090280.1665,
+        "elapsedMs": 9081275.434700001,
+        "wallElapsedMs": 9081276
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 6,
+      "kind": "regular",
+      "offsetMs": 10800000,
+      "scheduledAt": "2026-12-21T22:37:00.443Z",
+      "delayMs": 6.741900000721216,
+      "childRunId": "tick-0007",
+      "started": {
+        "at": "2026-12-21T22:37:00.451Z",
+        "monotonicMs": 10809011.4737,
+        "elapsedMs": 10800006.7419,
+        "wallElapsedMs": 10800008
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T22:37:00.461Z",
+          "monotonicMs": 10809021.9745,
+          "elapsedMs": 10800017.242700001,
+          "wallElapsedMs": 10800018
+        },
+        "finished": {
+          "at": "2026-12-21T22:37:02.728Z",
+          "monotonicMs": 10811288.2782,
+          "elapsedMs": 10802283.546400001,
+          "wallElapsedMs": 10802285
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_19d71e72-7829-473d-ad38-55f9bbd69184",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T22:37:02.739Z",
+          "monotonicMs": 10811299.617,
+          "elapsedMs": 10802294.885200001,
+          "wallElapsedMs": 10802296
+        },
+        "finished": {
+          "at": "2026-12-21T22:38:16.330Z",
+          "monotonicMs": 10884891.3214,
+          "elapsedMs": 10875886.5896,
+          "wallElapsedMs": 10875887
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T22:38:16.339Z",
+        "monotonicMs": 10884900.5753,
+        "elapsedMs": 10875895.843500001,
+        "wallElapsedMs": 10875896
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 7,
+      "kind": "regular",
+      "offsetMs": 12600000,
+      "scheduledAt": "2026-12-21T23:07:00.443Z",
+      "delayMs": 15.689900001510978,
+      "childRunId": "tick-0008",
+      "started": {
+        "at": "2026-12-21T23:07:00.459Z",
+        "monotonicMs": 12609020.4217,
+        "elapsedMs": 12600015.689900002,
+        "wallElapsedMs": 12600016
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T23:07:00.473Z",
+          "monotonicMs": 12609034.398,
+          "elapsedMs": 12600029.6662,
+          "wallElapsedMs": 12600030
+        },
+        "finished": {
+          "at": "2026-12-21T23:07:01.196Z",
+          "monotonicMs": 12609758.1641,
+          "elapsedMs": 12600753.432300001,
+          "wallElapsedMs": 12600753
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_c4f6a746-a173-4006-81da-7a18b8369394",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T23:07:01.206Z",
+          "monotonicMs": 12609767.5133,
+          "elapsedMs": 12600762.7815,
+          "wallElapsedMs": 12600763
+        },
+        "finished": {
+          "at": "2026-12-21T23:08:41.404Z",
+          "monotonicMs": 12709965.08,
+          "elapsedMs": 12700960.3482,
+          "wallElapsedMs": 12700961
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T23:08:41.416Z",
+        "monotonicMs": 12709976.6343,
+        "elapsedMs": 12700971.9025,
+        "wallElapsedMs": 12700973
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 8,
+      "kind": "regular",
+      "offsetMs": 14400000,
+      "scheduledAt": "2026-12-21T23:37:00.443Z",
+      "delayMs": 5.321900000795722,
+      "childRunId": "tick-0009",
+      "started": {
+        "at": "2026-12-21T23:37:00.449Z",
+        "monotonicMs": 14409010.0537,
+        "elapsedMs": 14400005.3219,
+        "wallElapsedMs": 14400006
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-21T23:37:00.457Z",
+          "monotonicMs": 14409019.0274,
+          "elapsedMs": 14400014.2956,
+          "wallElapsedMs": 14400014
+        },
+        "finished": {
+          "at": "2026-12-21T23:37:01.025Z",
+          "monotonicMs": 14409586.3241,
+          "elapsedMs": 14400581.592300002,
+          "wallElapsedMs": 14400582
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_37f19e07-daf6-4454-a14e-a9fa744c4542",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-21T23:37:01.033Z",
+          "monotonicMs": 14409594.8817,
+          "elapsedMs": 14400590.1499,
+          "wallElapsedMs": 14400590
+        },
+        "finished": {
+          "at": "2026-12-21T23:38:01.569Z",
+          "monotonicMs": 14470129.8572,
+          "elapsedMs": 14461125.125400001,
+          "wallElapsedMs": 14461126
+        }
+      },
+      "finished": {
+        "at": "2026-12-21T23:38:01.583Z",
+        "monotonicMs": 14470144.3672,
+        "elapsedMs": 14461139.635400001,
+        "wallElapsedMs": 14461140
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 9,
+      "kind": "regular",
+      "offsetMs": 16200000,
+      "scheduledAt": "2026-12-22T00:07:00.443Z",
+      "delayMs": 11.381800001487136,
+      "childRunId": "tick-0010",
+      "started": {
+        "at": "2026-12-22T00:07:00.455Z",
+        "monotonicMs": 16209016.1136,
+        "elapsedMs": 16200011.381800001,
+        "wallElapsedMs": 16200012
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-22T00:07:00.468Z",
+          "monotonicMs": 16209029.1481,
+          "elapsedMs": 16200024.4163,
+          "wallElapsedMs": 16200025
+        },
+        "finished": {
+          "at": "2026-12-22T00:07:01.046Z",
+          "monotonicMs": 16209607.4298,
+          "elapsedMs": 16200602.698,
+          "wallElapsedMs": 16200603
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_4ce2d1ce-b57a-40af-8d2a-49b17cc4ff2e",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-22T00:07:01.057Z",
+          "monotonicMs": 16209617.5878,
+          "elapsedMs": 16200612.856,
+          "wallElapsedMs": 16200614
+        },
+        "finished": {
+          "at": "2026-12-22T00:08:15.358Z",
+          "monotonicMs": 16283919.6434,
+          "elapsedMs": 16274914.911600001,
+          "wallElapsedMs": 16274915
+        }
+      },
+      "finished": {
+        "at": "2026-12-22T00:08:15.368Z",
+        "monotonicMs": 16283928.7925,
+        "elapsedMs": 16274924.060700001,
+        "wallElapsedMs": 16274925
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 10,
+      "kind": "regular",
+      "offsetMs": 18000000,
+      "scheduledAt": "2026-12-22T00:37:00.443Z",
+      "delayMs": 13.702399998903275,
+      "childRunId": "tick-0011",
+      "started": {
+        "at": "2026-12-22T00:37:00.457Z",
+        "monotonicMs": 18009018.4342,
+        "elapsedMs": 18000013.7024,
+        "wallElapsedMs": 18000014
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-22T00:37:00.466Z",
+          "monotonicMs": 18009027.4772,
+          "elapsedMs": 18000022.7454,
+          "wallElapsedMs": 18000023
+        },
+        "finished": {
+          "at": "2026-12-22T00:37:01.155Z",
+          "monotonicMs": 18009716.4781,
+          "elapsedMs": 18000711.7463,
+          "wallElapsedMs": 18000712
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_1c2a0314-b03a-41bd-9ec8-63bdd48d7cc5",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-22T00:37:01.164Z",
+          "monotonicMs": 18009725.3964,
+          "elapsedMs": 18000720.6646,
+          "wallElapsedMs": 18000721
+        },
+        "finished": {
+          "at": "2026-12-22T00:38:19.967Z",
+          "monotonicMs": 18088528.0181,
+          "elapsedMs": 18079523.2863,
+          "wallElapsedMs": 18079524
+        }
+      },
+      "finished": {
+        "at": "2026-12-22T00:38:19.984Z",
+        "monotonicMs": 18088545.5376,
+        "elapsedMs": 18079540.8058,
+        "wallElapsedMs": 18079541
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 11,
+      "kind": "regular",
+      "offsetMs": 19800000,
+      "scheduledAt": "2026-12-22T01:07:00.443Z",
+      "delayMs": 9.511399999260902,
+      "childRunId": "tick-0012",
+      "started": {
+        "at": "2026-12-22T01:07:00.453Z",
+        "monotonicMs": 19809014.2432,
+        "elapsedMs": 19800009.5114,
+        "wallElapsedMs": 19800010
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-22T01:07:00.465Z",
+          "monotonicMs": 19809026.376,
+          "elapsedMs": 19800021.644199997,
+          "wallElapsedMs": 19800022
+        },
+        "finished": {
+          "at": "2026-12-22T01:07:01.149Z",
+          "monotonicMs": 19809710.5292,
+          "elapsedMs": 19800705.797399998,
+          "wallElapsedMs": 19800706
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_ba64bd6a-5049-433c-8770-b51331765789",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-22T01:07:01.160Z",
+          "monotonicMs": 19809721.7893,
+          "elapsedMs": 19800717.057499997,
+          "wallElapsedMs": 19800717
+        },
+        "finished": {
+          "at": "2026-12-22T01:08:55.556Z",
+          "monotonicMs": 19924117.5169,
+          "elapsedMs": 19915112.785099998,
+          "wallElapsedMs": 19915113
+        }
+      },
+      "finished": {
+        "at": "2026-12-22T01:08:55.586Z",
+        "monotonicMs": 19924146.8041,
+        "elapsedMs": 19915142.0723,
+        "wallElapsedMs": 19915143
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 12,
+      "kind": "regular",
+      "offsetMs": 21600000,
+      "scheduledAt": "2026-12-22T01:37:00.443Z",
+      "delayMs": 26.28669999912381,
+      "childRunId": "tick-0013",
+      "started": {
+        "at": "2026-12-22T01:37:00.469Z",
+        "monotonicMs": 21609031.0185,
+        "elapsedMs": 21600026.2867,
+        "wallElapsedMs": 21600026
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-22T01:37:00.503Z",
+          "monotonicMs": 21609065.3649,
+          "elapsedMs": 21600060.6331,
+          "wallElapsedMs": 21600060
+        },
+        "finished": {
+          "at": "2026-12-22T01:37:01.415Z",
+          "monotonicMs": 21609976.8279,
+          "elapsedMs": 21600972.0961,
+          "wallElapsedMs": 21600972
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_5da76531-819b-4e23-bcc8-052871fa04fa",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-22T01:37:01.429Z",
+          "monotonicMs": 21609990.7762,
+          "elapsedMs": 21600986.0444,
+          "wallElapsedMs": 21600986
+        },
+        "finished": {
+          "at": "2026-12-22T01:38:19.732Z",
+          "monotonicMs": 21688293.1608,
+          "elapsedMs": 21679288.428999998,
+          "wallElapsedMs": 21679289
+        }
+      },
+      "finished": {
+        "at": "2026-12-22T01:38:19.741Z",
+        "monotonicMs": 21688301.7162,
+        "elapsedMs": 21679296.9844,
+        "wallElapsedMs": 21679298
+      },
+      "status": "completed"
+    },
+    {
+      "slot": 13,
+      "kind": "final",
+      "offsetMs": 23400000,
+      "scheduledAt": "2026-12-22T02:07:00.443Z",
+      "delayMs": 0.9122999981045723,
+      "childRunId": "tick-0014",
+      "started": {
+        "at": "2026-12-22T02:07:00.444Z",
+        "monotonicMs": 23409005.6441,
+        "elapsedMs": 23400000.912299998,
+        "wallElapsedMs": 23400001
+      },
+      "late": false,
+      "errors": [],
+      "registry": {
+        "status": "observed",
+        "version": "2.4.0",
+        "previousVersion": "2.4.0",
+        "changed": false,
+        "started": {
+          "at": "2026-12-22T02:07:00.468Z",
+          "monotonicMs": 23409029.8447,
+          "elapsedMs": 23400025.1129,
+          "wallElapsedMs": 23400025
+        },
+        "finished": {
+          "at": "2026-12-22T02:07:01.097Z",
+          "monotonicMs": 23409658.3609,
+          "elapsedMs": 23400653.6291,
+          "wallElapsedMs": 23400654
+        }
+      },
+      "historical": {
+        "status": "reported",
+        "workflowRunId": "workflow_run_ef9739d5-60af-40c7-86e7-ddb69b8bf068",
+        "workflowStatus": "succeeded",
+        "machineVerdict": "matches-historical-replay",
+        "repair": "not-produced",
+        "releases": [
+          {
+            "role": "prior-release",
+            "version": "1.19.2",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-SV9qrDIz2kNw0OobI6NvEU9/sEyFYASmKNswdilJlj+8WKvayUFkaButKhasloaU/6l+o0p1ZmKdSOE1DLRb7A=="
+          },
+          {
+            "role": "broken-release",
+            "version": "2.1.0",
+            "expectedUi": false,
+            "hasUi": false,
+            "integrity": "sha512-xe3fTXyy/f2rJc2Sgyj1b5mZf6cpbrDHWYh29EaDd6kvCkhioEWYuNomRqMaYOK2m5t0Uq+Ut4rhQLaTAtl0DA=="
+          },
+          {
+            "role": "upstream-fix-control",
+            "version": "2.1.1",
+            "expectedUi": true,
+            "hasUi": true,
+            "integrity": "sha512-cMi5aax/ybgRmrTqo3/g7zUB0Ns8Ig1HuD6cBhc8qGGdJMfBV25PkVUv7AjkGs+8pFIZZGuN9Xt4+rOxCeuUnQ=="
+          }
+        ],
+        "started": {
+          "at": "2026-12-22T02:07:01.106Z",
+          "monotonicMs": 23409667.5634,
+          "elapsedMs": 23400662.8316,
+          "wallElapsedMs": 23400663
+        },
+        "finished": {
+          "at": "2026-12-22T02:08:07.643Z",
+          "monotonicMs": 23476204.8902,
+          "elapsedMs": 23467200.1584,
+          "wallElapsedMs": 23467200
+        }
+      },
+      "finished": {
+        "at": "2026-12-22T02:08:07.654Z",
+        "monotonicMs": 23476215.921,
+        "elapsedMs": 23467211.1892,
+        "wallElapsedMs": 23467211
+      },
+      "status": "completed"
+    }
+  ]
+}

@@ -2,7 +2,13 @@
 
 Last Good Release is a Night Shift project for npm maintainers. It rehearses an installation before release and records evidence a maintainer can use to review a repair.
 
-Built with Tirion, with Codex used for independent verification and submission preparation. The agents run on Future AGI's Omega framework.
+I built the workflows with Tirion using ChatGPT. The two Omega agents use Qwen2.5-Coder 7B through Ollama. I also used Codex for verification, recording tools, the interactive report and submission preparation. I used local Whisper transcription to align my narration with the demo. An earlier draft used Kokoro narration.
+
+## Night Shift evidence
+
+The unattended run lasted **6 h 31 min 07 s** on December 22, 2026. All 14 checks finished on time. Each check watched the npm latest tag and replayed three historical packages. A separate installed-package workflow reproduced and repaired the GitProxy dashboard failure.
+
+[Morning handover](runs/gitproxy-overnight-04/README.md) | [Timestamped log](runs/gitproxy-overnight-04/shift-log.json) | [Generated report](runs/gitproxy-overnight-04/morning-report.md) | [Crash recovery](runs/demo-live-recorded-02/events.json) | [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Heet-P_last-good-release)
 
 ## First case
 
